@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clima em Ação | Previsão do Tempo</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="header">
+            <a href="/" class="logo">
+                <span class="logo-icon">☁</span>
+                <span>Clima<span class="highlight"> em Ação</span></span>
+            </a>
+
+            <span class="header-label">PREVISÃO DO TEMPO</span>
+        </header>
+
+        <section class="search-section">
+            <div class="intro">
+                <span class="eyebrow">INFORMAÇÕES CLIMÁTICAS</span>
+
+                <h1>Como está o <span class="highlight">tempo</span> hoje?</h1>
+
+                <p>Pesquise uma cidade e descubra as condições climáticas atuais.</p>
+            </div>
+
+            <form action="/" method="get" class="search-form">
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    name="cidade"
+                    placeholder="Digite o nome de uma cidade..."
+                    th:value="${cidade}"
+                    required
+                >
+
+                <button type="submit">Buscar</button>
+            </form>
+
+            <p class="error-message"
+               th:if="${erro != null}"
+               th:text="${erro}">
+            </p>
+        </section>
+
+        <section class="weather-section" th:if="${clima != null}">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">CLIMA ATUAL</span>
+                    <h2>Resultado da consulta</h2>
+                </div>
+
+                <span class="status">
+                    <span class="status-dot"></span>
+                    Atualizado
+                </span>
+            </div>
+
+            <div class="weather-card">
+
+                <div class="weather-main">
+
+                    <div class="location">
+                        <span class="location-icon">⌖</span>
+
+                        <div>
+                            <h2 th:text="${clima.cidade}">Rio de Janeiro</h2>
+
+                            <p>
+                                <span th:text="${clima.regiao}">Rio de Janeiro</span>,
+                                <span th:text="${clima.pais}">Brazil</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="temperature">
+                        <span th:text="${#numbers.formatDecimal(clima.temperatura, 1, 1)}">
+                            23.3
+                        </span>
+                        <span class="degree">°C</span>
+                    </div>
+
+                    <p class="condition" th:text="${clima.condicao}">
+                        Névoa
+                    </p>
+
+                    <p class="feels-like">
+                        Sensação térmica de
+                        <strong>
+                            <span th:text="${#numbers.formatDecimal(clima.sensacaoTermica, 1, 1)}">
+                                27.8
+                            </span>°C
+                        </strong>
+                    </p>
+
+                </div>
+
+                <div class="weather-divider"></div>
+
+                <div class="weather-details">
+
+                    <div class="detail-item">
+                        <div class="detail-icon">💧</div>
+
+                        <div>
+                            <span class="detail-label">Umidade</span>
+
+                            <strong>
+                                <span th:text="${clima.umidade}">95</span>%
+                            </strong>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">🌬</div>
+
+                        <div>
+                            <span class="detail-label">Vento</span>
+
+                            <strong>
+                                <span th:text="${#numbers.formatDecimal(clima.velocidadeVento, 1, 1)}">
+                                    3.6
+                                </span> km/h
+                            </strong>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">🕒</div>
+
+                        <div>
+                            <span class="detail-label">Última atualização</span>
+
+                            <strong th:text="${clima.ultimaAtualizacao}">
+                                2026-12-02 02:00
+                            </strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="empty-state" th:if="${clima == null and erro == null}">
+            <div class="empty-icon">☁</div>
+
+            <h2>Descubra o clima da sua cidade</h2>
+
+            <p>
+                Digite o nome de uma cidade acima para visualizar
+                as informações meteorológicas atualizadas.
+            </p>
+        </section>
+
+        <footer class="footer">
+            <p>Clima em Ação © 2026</p>
+            <span>Dados meteorológicos fornecidos pela WeatherAPI</span>
+        </footer>
+
+    </main>
+
+</body>
+</html>
